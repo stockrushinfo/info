@@ -396,7 +396,7 @@
         <thead><tr><th>Dati</th><th>Cosa succede</th></tr></thead>
         <tbody>
             <tr><td>Account: identificativo Apple o Google, nome, email</td><td><span class="badge badge-delete">Cancellati subito</span></td></tr>
-            <tr><td>Portafoglio, benchmark, preferenze, token delle notifiche, chiave pubblica per l'accesso biometrico</td><td><span class="badge badge-delete">Cancellati subito</span></td></tr>
+            <tr><td>Portafoglio e vendite, benchmark, preferenze, token delle notifiche e dati degli avvisi del calendario, chiave pubblica per l'accesso biometrico</td><td><span class="badge badge-delete">Cancellati subito</span></td></tr>
             <tr><td>Risultati temporanei di importazioni e verifiche d'acquisto</td><td><span class="badge badge-delete">Cancellati subito</span></td></tr>
             <tr><td>Sessioni dell'app e dei widget</td><td>Chiuse subito. Restano solo codici tecnici non leggibili (hash) fino alla loro scadenza, poi spariscono in automatico.</td></tr>
             <tr><td>Dati sul telefono da cui elimini l'account: copia del portafoglio, impostazioni, chiave biometrica, dati del widget</td><td>Cancellati dall'app. Altri telefoni e i loro backup non vengono cancellati a distanza.</td></tr>
@@ -454,7 +454,7 @@
         <thead><tr><th>Data</th><th>What happens</th></tr></thead>
         <tbody>
             <tr><td>Account: Apple or Google identifier, name, email</td><td><span class="badge badge-delete">Deleted straight away</span></td></tr>
-            <tr><td>Portfolio, benchmark, preferences, notification token, public key for biometric sign-in</td><td><span class="badge badge-delete">Deleted straight away</span></td></tr>
+            <tr><td>Portfolio and sales, benchmark, preferences, notification tokens and calendar alert data, public key for biometric sign-in</td><td><span class="badge badge-delete">Deleted straight away</span></td></tr>
             <tr><td>Temporary results of imports and purchase checks</td><td><span class="badge badge-delete">Deleted straight away</span></td></tr>
             <tr><td>App and widget sessions</td><td>Closed straight away. Only unreadable technical codes (hashes) remain until they expire, then they are removed automatically.</td></tr>
             <tr><td>Data on the phone you delete from: portfolio copy, settings, biometric key, widget data</td><td>Deleted by the app. Other phones and their backups are not erased remotely.</td></tr>
@@ -477,7 +477,7 @@
 <!-- ════════════════════════════════════════════════════════════════════════ -->
 <div id="privacy" class="section" lang="it">
     <h1>Informativa sulla privacy</h1>
-    <p class="subtitle">Versione del 30 ottobre 2026</p>
+    <p class="subtitle">Versione del 18 dicembre 2026</p>
     <div class="info"><strong>In breve</strong>
         <ul>
             <li>Usiamo i tuoi dati solo per far funzionare StockRush: account, portafoglio, calcoli,
@@ -510,8 +510,8 @@
             Apple conserviamo anche un token di Apple: ci serve per revocare l'autorizzazione
             quando elimini l'account. Un account Apple e uno Google sono due account
             StockRush separati, anche se hanno la stessa email.</li>
-        <li><strong>Portafoglio.</strong> Titoli, quantità, importi, date d'acquisto, dividendi,
-            benchmark, valuta e paese che scegli. Ci servono per calcolare valori e rendimenti,
+        <li><strong>Portafoglio.</strong> Titoli, quantità, importi, commissioni, date d'acquisto, dividendi,
+            le vendite che registri (data, quote, incasso, commissioni), benchmark, valuta e paese che scegli. Ci servono per calcolare valori e rendimenti,
             mostrare grafici e widget e sincronizzare il portafoglio. Una copia è sul server e una
             sul telefono. Il paese che scegli non dice dove ti trovi. Quando cancelli un acquisto, sul
             server resta solo un registro tecnico (un codice e un numero di revisione, senza titolo,
@@ -528,6 +528,16 @@
             la percentuale di rendimento e il confronto con il benchmark, senza nomi dei titoli né
             importi. Conserviamo la tua scelta e il token di notifica di Firebase (FCM). Se le spegni,
             esci dall'account o lo elimini, il token viene rimosso.</li>
+        <li><strong>Calendario «In arrivo».</strong> Per i titoli che possiedi mostriamo dividendi, risultati e
+            assemblee dei prossimi tre mesi. Le date previste le ricaviamo dalla storia del titolo. Con Pro, per
+            trovare date e importi ufficiali, un fornitore AI (Anthropic) cerca nelle pagine pubbliche della
+            società: gli inviamo solo nome, sigla, ISIN, borsa e valuta di quotazione del titolo, mai dati tuoi o del
+            tuo portafoglio.
+            Per gli <strong>avvisi del calendario</strong> (con Pro accesi all'inizio, si spengono dalla schermata
+            «In arrivo») colleghiamo al tuo account, quando accedi, il token di notifica del telefono, il fuso
+            orario e la lingua: servono a mandarti l'avviso la sera prima e la mattina dell'evento. L'avviso dice il
+            nome del titolo e l'evento, senza importi. Teniamo per 30 giorni un registro degli avvisi inviati, per non
+            mandarli due volte. Se esci dall'account o lo elimini, questi dati vengono rimossi.</li>
         <li><strong>Accesso biometrico</strong> (facoltativo). Impronta e volto restano sul telefono e
             non arrivano mai a noi. Il telefono custodisce una chiave privata; noi riceviamo solo la
             chiave pubblica e una firma.</li>
@@ -574,7 +584,8 @@
         Usiamo i rapporti solo per trovare e correggere i problemi. Questa raccolta è sempre attiva,
         per il nostro interesse legittimo a offrirti un'app stabile e sicura. Puoi opporti scrivendoci.</p>
     <p>Firebase può creare un identificativo dell'installazione e un token di notifica già al primo
-        avvio, anche con le notifiche spente. Colleghiamo il token al tuo account solo se attivi le notifiche.</p>
+        avvio, anche con le notifiche spente. Lo colleghiamo al tuo account quando accedi, per gli avvisi del
+        calendario; le notifiche giornaliere le ricevi solo se le attivi.</p>
 
     <h2>4. Su quali basi giuridiche</h2>
     <table class="data-table">
@@ -601,7 +612,8 @@
         <li><strong>MongoDB Atlas</strong>: database.</li>
         <li><strong>Google Firebase</strong>: notifiche, rapporti di errore e, solo con il tuo consenso, statistiche d'uso.</li>
         <li><strong>Apple</strong> e <strong>Google</strong>: accesso con il loro account e pagamenti negli store.</li>
-        <li><strong>Anthropic</strong>: lettura dei documenti nell'importazione con l'AI.</li>
+        <li><strong>Anthropic</strong>: lettura dei documenti nell'importazione con l'AI; con Pro, ricerca delle date
+            ufficiali del calendario (riceve solo i dati pubblici del titolo).</li>
         <li><strong>Fornitori di dati di mercato</strong> (Twelve Data e OpenFIGI): i nostri server inviano
             a Twelve Data simboli dei titoli, borse, valute e date da calcolare, e a OpenFIGI i codici ISIN.
             Non ricevono mai il tuo account, le quantità, gli importi o l'indirizzo IP del tuo telefono.</li>
@@ -633,6 +645,8 @@
         <thead><tr><th>Dati</th><th>Per quanto</th></tr></thead>
         <tbody>
             <tr><td>Account, portafoglio, benchmark e preferenze</td><td>Finché usi l'account. Li cancelliamo quando elimini l'account.</td></tr>
+            <tr><td>Avvisi del calendario: token di notifica, fuso orario e lingua del telefono</td><td>Finché sei collegato con quel telefono. Li cancelliamo quando esci dall'account o lo elimini.</td></tr>
+            <tr><td>Registro degli avvisi del calendario inviati</td><td>30 giorni, poi cancellazione automatica. Sparisce subito se elimini l'account.</td></tr>
             <tr><td>Registri tecnici degli acquisti cancellati (codice e revisione)</td><td>Finché usi l'account, al massimo 10.000 per portafoglio: oltre, cancelliamo i più vecchi. Servono finché un altro telefono potrebbe ancora sincronizzare una copia vecchia. Spariscono quando elimini l'account.</td></tr>
             <tr><td>Sessioni e codici di accesso</td><td>Fino alla scadenza (di norma 7 giorni dall'ultimo rinnovo della sessione), poi cancellazione automatica.</td></tr>
             <tr><td>Risultati di importazioni e verifiche d'acquisto</td><td>24 ore, per evitare doppie operazioni se riprovi.</td></tr>
@@ -686,7 +700,7 @@
 
 <div id="privacy-en" class="section active" lang="en">
     <h1>Privacy Policy</h1>
-    <p class="subtitle">Version of <span id="policy-date">October 30, 2026</span></p>
+    <p class="subtitle">Version of <span id="policy-date">December 18, 2026</span></p>
     <div class="info"><strong>In short</strong>
         <ul>
             <li>We use your data only to make StockRush work: account, portfolio, calculations,
@@ -718,8 +732,8 @@
             with Apple, we also keep an Apple token so we can revoke the authorisation when you
             delete your account. An Apple account and a Google account are two separate StockRush
             accounts, even with the same email.</li>
-        <li><strong>Portfolio.</strong> Instruments, quantities, amounts, purchase dates, dividends,
-            benchmark, and the currency and country you choose. We need them to calculate values and
+        <li><strong>Portfolio.</strong> Instruments, quantities, amounts, fees, purchase dates, dividends,
+            the sales you record (date, units, proceeds, fees), benchmark, and the currency and country you choose. We need them to calculate values and
             returns, show charts and widgets, and sync your portfolio. One copy is on the server and
             one on your phone. The country you choose does not say where you are. When you delete a purchase,
             the server keeps only a technical record (a code and a revision number, without instrument,
@@ -736,6 +750,15 @@
             daily return percentage and the comparison with your benchmark, without instrument names
             or amounts. We keep your choice and your Firebase notification token (FCM). If you turn
             them off, sign out or delete your account, the token is removed.</li>
+        <li><strong>“Upcoming” calendar.</strong> For the holdings you own we show dividends, earnings and
+            shareholder meetings for the next three months. Expected dates come from the holding's history. With
+            Pro, to find official dates and amounts, an AI provider (Anthropic) searches the company's public
+            pages: we send it only the holding's name, ticker, ISIN, exchange and trading currency, never data about you or your
+            portfolio. For <strong>calendar alerts</strong> (on at first with Pro, turned off from the “Upcoming”
+            screen) we link your phone's notification token, time zone and language to your account when you sign
+            in: they let us alert you the evening before and the morning of the event. The alert shows the
+            holding's name and the event, without amounts. We keep a log of the alerts sent for 30 days, so we never
+            send one twice. If you sign out or delete your account, this data is removed.</li>
         <li><strong>Biometric sign-in</strong> (optional). Your fingerprint and face stay on your phone
             and never reach us. The phone holds a private key; we only receive the public key and a
             signature.</li>
@@ -780,7 +803,8 @@
         This collection is always on, based on our legitimate interest in offering you a stable and
         secure app. You can object by emailing us.</p>
     <p>Firebase may create an installation identifier and a notification token at first launch, even
-        with notifications off. We link the token to your account only if you turn notifications on.</p>
+        with notifications off. We link it to your account when you sign in, for calendar alerts; you get the
+        daily notifications only if you turn them on.</p>
 
     <h2>4. Legal bases</h2>
     <table class="data-table">
@@ -807,7 +831,8 @@
         <li><strong>MongoDB Atlas</strong>: database.</li>
         <li><strong>Google Firebase</strong>: notifications, crash reports and, only with your consent, usage statistics.</li>
         <li><strong>Apple</strong> and <strong>Google</strong>: sign-in with their accounts and store payments.</li>
-        <li><strong>Anthropic</strong>: reading documents in the AI import.</li>
+        <li><strong>Anthropic</strong>: reading documents in the AI import; with Pro, finding official calendar
+            dates (it receives only the holding's public details).</li>
         <li><strong>Market-data providers</strong> (Twelve Data and OpenFIGI): our servers send Twelve Data
             instrument symbols, exchanges, currencies and the dates to calculate, and OpenFIGI ISIN codes.
             They never receive your account, quantities, amounts or your phone's IP address.</li>
@@ -838,6 +863,8 @@
         <thead><tr><th>Data</th><th>How long</th></tr></thead>
         <tbody>
             <tr><td>Account, portfolio, benchmark and preferences</td><td>As long as you use the account. We delete them when you delete the account.</td></tr>
+            <tr><td>Calendar alerts: your phone's notification token, time zone and language</td><td>As long as you are signed in on that phone. We delete them when you sign out or delete your account.</td></tr>
+            <tr><td>Log of calendar alerts sent</td><td>30 days, then deleted automatically. Removed at once if you delete your account.</td></tr>
             <tr><td>Technical records of deleted purchases (code and revision)</td><td>As long as you use the account, at most 10,000 per portfolio: beyond that, we delete the oldest. They are needed as long as another phone might still sync an old copy. They disappear when you delete the account.</td></tr>
             <tr><td>Sessions and sign-in codes</td><td>Until they expire (normally 7 days after the session was last renewed), then deleted automatically.</td></tr>
             <tr><td>Results of imports and purchase checks</td><td>24 hours, to avoid duplicate operations if you try again.</td></tr>
