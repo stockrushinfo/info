@@ -111,8 +111,8 @@ test('published version: no placeholders or draft banners, decided values in pla
         assert.doesNotMatch(text, /\[(TITOLARE|CONTROLLER|SUPPLIER|PREAVVISO|NOTICE|CONSERVAZIONE|RETENTION)[^\]]*\]/);
         assert.doesNotMatch(text, /Bozza|Draft|Non in vigore|Not in effect/);
     }
-    assert.match(docs.terms.it, /Versione 1\.1 · In vigore dal 30 ottobre 2026/);
-    assert.match(docs.terms.en, /Version 1\.1 · In effect from October 30, 2026/);
+    assert.match(docs.terms.it, /Versione 1\.2 · In vigore dal 23 dicembre 2026/);
+    assert.match(docs.terms.en, /Version 1\.2 · In effect from December 23, 2026/);
     assert.match(docs.terms.it, /almeno 30\s+giorni prima/);
     assert.match(docs.terms.en, /at least 30\s+days before/);
     const mailboxes = new Set([...html.matchAll(/mailto:([^"]+)"/g)].map(match => match[1]));
